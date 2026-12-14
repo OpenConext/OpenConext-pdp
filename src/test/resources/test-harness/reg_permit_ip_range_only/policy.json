@@ -1,0 +1,30 @@
+{
+    "id": "permit_ip_range_only",
+    "policyId": "urn:surfconext:xacml:policy:id:permit_ip_range_only",
+    "name": "permit_ip_range_only",
+    "description": "Harness case: permit_ip_range_only (expected Permit)",
+    "serviceProviderIds": [
+        "https://sp.example.org/shibboleth"
+    ],
+    "serviceProvidersNegated": false,
+    "identityProviderIds": [
+        "https://idp.example.org"
+    ],
+    "attributes": [],
+    "cidrNotations": [
+        {
+            "ipAddress": "192.168.0.0",
+            "prefix": 24
+        }
+    ],
+    "loas": [],
+    "denyRule": false,
+    "allAttributesMustMatch": false,
+    "denyAdvice": "Denied EN",
+    "denyAdviceNl": "Denied NL",
+    "active": true,
+    "actionsAllowed": false,
+    "type": "reg",
+    "revisionNbr": 0,
+    "activatedSr": false
+}

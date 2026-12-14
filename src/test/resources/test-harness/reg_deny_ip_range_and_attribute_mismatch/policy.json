@@ -1,0 +1,37 @@
+{
+    "id": "deny_ip_range_and_attribute_mismatch",
+    "policyId": "urn:surfconext:xacml:policy:id:deny_ip_range_and_attribute_mismatch",
+    "name": "deny_ip_range_and_attribute_mismatch",
+    "description": "Harness case: deny_ip_range_and_attribute_mismatch (expected Deny)",
+    "serviceProviderIds": [
+        "https://sp.example.org/shibboleth"
+    ],
+    "serviceProvidersNegated": false,
+    "identityProviderIds": [
+        "https://idp.example.org"
+    ],
+    "attributes": [
+        {
+            "name": "urn:example:attribute:role",
+            "value": "employee",
+            "negated": false,
+            "groupID": 0
+        }
+    ],
+    "cidrNotations": [
+        {
+            "ipAddress": "192.168.0.0",
+            "prefix": 24
+        }
+    ],
+    "loas": [],
+    "denyRule": false,
+    "allAttributesMustMatch": true,
+    "denyAdvice": "Denied EN",
+    "denyAdviceNl": "Denied NL",
+    "active": true,
+    "actionsAllowed": false,
+    "type": "reg",
+    "revisionNbr": 0,
+    "activatedSr": false
+}

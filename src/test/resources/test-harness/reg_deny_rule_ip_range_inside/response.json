@@ -1,0 +1,47 @@
+{
+  "Response" : [ {
+    "Status" : {
+      "StatusCode" : {
+        "Value" : "urn:oasis:names:tc:xacml:1.0:status:ok"
+      }
+    },
+    "Category" : [ {
+      "CategoryId" : "urn:mace:surfnet.nl:collab:xacml-attribute:ip-address",
+      "Attribute" : [ {
+        "AttributeId" : "urn:mace:surfnet.nl:collab:xacml-attribute:ip-address",
+        "Value" : "192.168.0.42",
+        "DataType" : "http://www.w3.org/2001/XMLSchema#string"
+      } ]
+    } ],
+    "AssociatedAdvice" : [ {
+      "AttributeAssignment" : [ {
+        "Category" : "urn:oasis:names:tc:xacml:3.0:attribute-category:resource",
+        "AttributeId" : "DenyMessage:en",
+        "Value" : "Denied EN",
+        "DataType" : "http://www.w3.org/2001/XMLSchema#string"
+      }, {
+        "Category" : "urn:oasis:names:tc:xacml:3.0:attribute-category:resource",
+        "AttributeId" : "DenyMessage:nl",
+        "Value" : "Denied NL",
+        "DataType" : "http://www.w3.org/2001/XMLSchema#string"
+      }, {
+        "Category" : "urn:oasis:names:tc:xacml:3.0:attribute-category:resource",
+        "AttributeId" : "IdPOnly",
+        "Value" : true,
+        "DataType" : "http://www.w3.org/2001/XMLSchema#boolean"
+      } ],
+      "Id" : "urn:surfconext:xacml:policy:id:deny_rule_ip_range_inside"
+    } ],
+    "PolicyIdentifier" : {
+      "PolicySetIdReference" : [ {
+        "Version" : "1.0",
+        "Id" : "urn:openconext:pdp:root:policyset"
+      } ],
+      "PolicyIdReference" : [ {
+        "Version" : "1",
+        "Id" : "urn:surfconext:xacml:policy:id:deny_rule_ip_range_inside"
+      } ]
+    },
+    "Decision" : "Deny"
+  } ]
+}

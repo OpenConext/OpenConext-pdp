@@ -1,0 +1,30 @@
+{
+    "id": "permit_ip_range_ipv6",
+    "policyId": "urn:surfconext:xacml:policy:id:permit_ip_range_ipv6",
+    "name": "permit_ip_range_ipv6",
+    "description": "Harness case: permit_ip_range_ipv6 (expected Permit)",
+    "serviceProviderIds": [
+        "https://sp.example.org/shibboleth"
+    ],
+    "serviceProvidersNegated": false,
+    "identityProviderIds": [
+        "https://idp.example.org"
+    ],
+    "attributes": [],
+    "cidrNotations": [
+        {
+            "ipAddress": "2001:db8::",
+            "prefix": 32
+        }
+    ],
+    "loas": [],
+    "denyRule": false,
+    "allAttributesMustMatch": false,
+    "denyAdvice": "Denied EN",
+    "denyAdviceNl": "Denied NL",
+    "active": true,
+    "actionsAllowed": false,
+    "type": "reg",
+    "revisionNbr": 0,
+    "activatedSr": false
+}

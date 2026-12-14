@@ -50,6 +50,10 @@ public class PdpPolicyDefinition {
     @Valid
     private List<LoA> loas = new ArrayList<>();
 
+    //IP address ranges for regular policies; step policies use the cidrNotations of their LoAs
+    @Valid
+    private List<CidrNotation> cidrNotations = new ArrayList<>();
+
     private String denyAdvice;
 
     private boolean denyRule;
@@ -91,6 +95,12 @@ public class PdpPolicyDefinition {
     @JsonIgnore
     public List<String> anyServiceProviders() {
         return CollectionUtils.isEmpty(this.serviceProviderIds) ? Collections.emptyList() : List.of("will-iterate-once");
+    }
+
+    //used in the mustache templates
+    @JsonIgnore
+    public List<String> anyCidrNotations() {
+        return CollectionUtils.isEmpty(this.cidrNotations) ? Collections.emptyList() : List.of("will-iterate-once");
     }
 
     //used in the mustache templates

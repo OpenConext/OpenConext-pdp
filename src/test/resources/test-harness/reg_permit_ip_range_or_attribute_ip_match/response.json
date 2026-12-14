@@ -1,0 +1,28 @@
+{
+  "Response" : [ {
+    "Status" : {
+      "StatusCode" : {
+        "Value" : "urn:oasis:names:tc:xacml:1.0:status:ok"
+      }
+    },
+    "Category" : [ {
+      "CategoryId" : "urn:mace:surfnet.nl:collab:xacml-attribute:ip-address",
+      "Attribute" : [ {
+        "AttributeId" : "urn:mace:surfnet.nl:collab:xacml-attribute:ip-address",
+        "Value" : "192.168.0.42",
+        "DataType" : "http://www.w3.org/2001/XMLSchema#string"
+      } ]
+    } ],
+    "PolicyIdentifier" : {
+      "PolicySetIdReference" : [ {
+        "Version" : "1.0",
+        "Id" : "urn:openconext:pdp:root:policyset"
+      } ],
+      "PolicyIdReference" : [ {
+        "Version" : "1",
+        "Id" : "urn:surfconext:xacml:policy:id:permit_ip_range_or_attribute_ip_match"
+      } ]
+    },
+    "Decision" : "Permit"
+  } ]
+}

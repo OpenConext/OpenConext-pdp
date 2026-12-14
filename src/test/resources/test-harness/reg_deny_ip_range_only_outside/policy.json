@@ -1,0 +1,30 @@
+{
+    "id": "deny_ip_range_only_outside",
+    "policyId": "urn:surfconext:xacml:policy:id:deny_ip_range_only_outside",
+    "name": "deny_ip_range_only_outside",
+    "description": "Harness case: deny_ip_range_only_outside (expected Deny)",
+    "serviceProviderIds": [
+        "https://sp.example.org/shibboleth"
+    ],
+    "serviceProvidersNegated": false,
+    "identityProviderIds": [
+        "https://idp.example.org"
+    ],
+    "attributes": [],
+    "cidrNotations": [
+        {
+            "ipAddress": "192.168.0.0",
+            "prefix": 24
+        }
+    ],
+    "loas": [],
+    "denyRule": false,
+    "allAttributesMustMatch": false,
+    "denyAdvice": "Denied EN",
+    "denyAdviceNl": "Denied NL",
+    "active": true,
+    "actionsAllowed": false,
+    "type": "reg",
+    "revisionNbr": 0,
+    "activatedSr": false
+}
