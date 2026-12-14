@@ -2,18 +2,27 @@
 
 Starting from version 7.0.0, we note changes and new features per release in this file.
 
+
+## 8.2.1
+
+- Use application-specific useragent string for outgoing http requests [#288](https://github.com/OpenConext/OpenConext-pdp/issues/289)
+
 ## 8.2.0
+
 - Add database migration to remove obsolete columns and tables on databases upgraded from 8.0.2, where the 8.1.0 migration is skipped.
 - Migrated to Spring Boot 4.1.0 (#292)
 - Fix stickyness for outgoing http-requests (#288)
 
 ## 8.1.0
+
 - Add database migration to remove obsolete columns and tables.
 
 ## 8.0.2
+
  - Fix for non-null columns to be nullable - backward compatible
 
 ## 8.0.1
+
 - Revert database migration to retain backward compatibility.
 
 ## 8.0.0
