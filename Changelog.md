@@ -2,6 +2,9 @@
 
 Starting from version 7.0.0, we note changes and new features per release in this file.
 
+## 9.0.0
+
+- Support for IP-ranges in regular policies [#303](https://github.com/OpenConext/OpenConext-pdp/issues/303)
 
 ## 8.2.1
 
