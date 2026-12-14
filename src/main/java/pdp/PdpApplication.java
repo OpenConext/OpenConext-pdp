@@ -11,6 +11,7 @@ import org.springframework.boot.actuate.autoconfigure.audit.AuditAutoConfigurati
 import org.springframework.boot.micrometer.metrics.autoconfigure.MetricsAutoConfiguration;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import tools.jackson.databind.ObjectMapper;
 import org.springframework.core.io.Resource;
@@ -69,7 +70,9 @@ public class PdpApplication {
     @Bean
     public WebClient webClient(ClientRegistrationRepository clients,
                                OAuth2AuthorizedClientRepository authClients,
-                               @Value("${voot.serviceUrl}") String vootServiceUrl) {
+                               @Value("${voot.serviceUrl}") String vootServiceUrl,
+                               @Value("${info.build.version}") String version,
+                               @Value("${USER_AGENT_EXTRA:}") String userAgentExtra) {
         ServletOAuth2AuthorizedClientExchangeFilterFunction oauth2 =
             new ServletOAuth2AuthorizedClientExchangeFilterFunction(clients, authClients);
         oauth2.setDefaultClientRegistrationId("voot");
@@ -85,6 +88,7 @@ public class PdpApplication {
 
         return WebClient.builder()
             .clientConnector(new ReactorClientHttpConnector(httpClient))
+            .defaultHeader(HttpHeaders.USER_AGENT, UserAgent.of(version, userAgentExtra))
             .apply(oauth2.oauth2Configuration())
             .build();
     }

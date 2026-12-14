@@ -12,7 +12,7 @@ public class SabPIPTest {
     @Before
     public void setUp() {
         sabPIP = new SabPIP();
-        sabPIP.setSabClient(new SabClientConfig().sabClient("userName", "password", "http://nope"));
+        sabPIP.setSabClient(new SabClientConfig().sabClient("userName", "password", "http://nope", "1.0.0", ""));
     }
 
     @Test

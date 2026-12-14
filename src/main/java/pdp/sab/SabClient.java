@@ -12,6 +12,7 @@ import org.apache.hc.core5.http.HttpHost;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.client.ClientHttpRequestFactory;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.http.client.support.BasicAuthenticationInterceptor;
 import org.springframework.util.CollectionUtils;
@@ -36,13 +37,17 @@ public class SabClient {
 
     private final RestTemplate restTemplate;
 
-    public SabClient(String sabUserName, String sabPassword, String sabEndpoint) {
+    public SabClient(String sabUserName, String sabPassword, String sabEndpoint, String userAgent) {
         this.sabRestEndpoint = sabEndpoint + "?uid={uid}&idp={idp}";
 
         this.restTemplate = new RestTemplate(getRequestFactory(sabEndpoint));
         this.restTemplate.getInterceptors().add(new BasicAuthenticationInterceptor(
                 sabUserName, sabPassword
         ));
+        this.restTemplate.getInterceptors().add((request, body, execution) -> {
+            request.getHeaders().set(HttpHeaders.USER_AGENT, userAgent);
+            return execution.execute(request, body);
+        });
     }
 
     @SneakyThrows

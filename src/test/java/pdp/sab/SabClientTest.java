@@ -22,7 +22,7 @@ import static pdp.teams.VootClientConfig.URN_COLLAB_PERSON_EXAMPLE_COM_ADMIN;
 public class SabClientTest {
 
     private final SabClient subject = new SabClientConfig()
-            .sabClient("user", "password", "http://localhost:8889/api/profile");
+            .sabClient("user", "password", "http://localhost:8889/api/profile", "1.2.3", "test/extra");
 
     @Rule
     public WireMockRule wireMockRule = new WireMockRule(8889);
@@ -34,6 +34,7 @@ public class SabClientTest {
                 .withQueryParam("uid", equalTo("penny"))
                 .withQueryParam("idp", equalTo("surfnet.nl"))
                 .withHeader("Authorization", equalTo("Basic " + encodeBase64String("user:password".getBytes())))
+                .withHeader("User-Agent", equalTo("pdp/1.2.3/test/extra"))
                 .willReturn(aResponse()
                         .withStatus(200)
                         .withHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
@@ -60,7 +61,7 @@ public class SabClientTest {
 
     @Test
     public void testMockSabClient() throws IOException {
-        SabClient sabClient = new SabClientConfig().mockSabClient("user", "password", "http://localhost");
+        SabClient sabClient = new SabClientConfig().mockSabClient("user", "password", "http://localhost", "1.2.3", "");
         assertEquals(2, sabClient.roles(URN_COLLAB_PERSON_EXAMPLE_COM_ADMIN).size());
         assertEquals(0, sabClient.roles("Nope").size());
     }
